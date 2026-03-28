@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+         .btn {
+            display: inline-block;
+            padding: 8px 12px;
+            background: blue;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .btn:hover {
+            background: darkblue;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Avtomobillar ro'yxati</h1>
+    <a href="{% url 'about'  %}" class="btn">biz xaqimizda  </a>
+
+
+    {% for car in cars %}
+        <div class="card">
+            <p><b>ID:</b> {{ car.id }}</p>
+            <p><b>Nomi:</b> {{ car.nomi }}</p>
+            <p><b>Brand:</b> {{ car.brand }}</p>
+            <p><b>Yili:</b> {{ car.yili }}</p>
+            <p><b>Rangi:</b> {{ car.rang }}</p>
+
+            <a href="{% url 'car_detail' car.id %}" class="btn">Detail</a>
+        </div>
+    {% endfor %}
+
+</body>
+</html>
